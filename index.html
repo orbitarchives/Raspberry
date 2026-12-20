@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RASPBERRY — OrbitAi · Srijon Ghosh</title>
 <meta name="description" content="RASPBERRY — home of OrbitAi, the lightweight AI agent for Srijon Ghosh's art universe, and the complete comics library.">
+<meta name="theme-color" content="#4a0a24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Raspberry">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,700&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--acc:#ff2e7e;--acc2:#ff7a59;--fs:16px;--blur:22px;--radius:36px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
 body{font-family:'Outfit','Hind Siliguri',system-ui,sans-serif;color:#fff;overflow-x:clip;min-height:100vh;
 background:
  radial-gradient(1100px 700px at 85% -10%,rgba(255,77,141,.55),transparent 60%),
@@ -66,7 +74,8 @@ filter:drop-shadow(0 10px 34px rgba(255,46,126,.45))}
 .btn{text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;font-size:1rem}
 .btn-main{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 14px 34px rgba(255,46,126,.5),inset 0 1px 0 rgba(255,255,255,.6)}
 .btn-glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-section{margin-top:56px}
+section{margin-top:56px;scroll-margin-top:118px}
+.chat,.py{scroll-margin-top:118px}
 .sec-head{text-align:center;margin-bottom:26px}
 .sec-head h2{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:900}
 .sec-head p{color:#ffd9e6;margin-top:8px;font-size:1.02rem}
@@ -160,7 +169,62 @@ footer a{font-weight:700;color:#fff;text-decoration:none}
 .img-preview button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
 .msg img.att{max-width:220px;border-radius:14px;display:block;margin-bottom:8px}
 html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!important;transition:none!important}
-@media(max-width:560px){.msgs{height:340px}.msg{max-width:90%}.chat{padding:16px}.nav-links a{padding:7px 10px;font-size:.85rem}}
+@media(max-width:640px){html{scroll-padding-top:158px}section,.chat,.py{scroll-margin-top:158px}
+nav{top:8px;padding:0 10px}.nav-in{gap:8px;padding:9px 12px;border-radius:28px;flex-wrap:wrap}
+.logo{font-size:.95rem}.nav-links{gap:4px;margin-left:0;width:100%;align-items:center}
+.nav-links a{padding:6px 9px;font-size:.8rem}.mode-pill button,.lang-pill button{padding:6px 9px;font-size:.78rem}
+.msgs{height:340px}.msg{max-width:90%}.chat{padding:16px}.hero{padding-top:44px}}
+.lang-pill{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3)}
+.lang-pill button{font:inherit;font-size:.8rem;font-weight:700;color:#fff;background:transparent;border:none;padding:6px 10px;border-radius:999px;cursor:pointer;opacity:.65;white-space:nowrap}
+.lang-pill button.on{background:rgba(255,255,255,.92);color:#1a0a12;opacity:1}
+.thanks{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto 8px;flex-wrap:wrap}
+.thanks-text{font-family:'Fraunces',serif;font-size:clamp(1.5rem,5vw,2.3rem);font-weight:900;color:#fff;text-shadow:0 6px 26px rgba(255,46,126,.55)}
+.muse-logo{width:74px;height:74px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.5);cursor:pointer;padding:0;
+background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,179,205,.85) 34%,rgba(255,46,126,.9) 68%,rgba(90,8,42,.95));
+box-shadow:0 14px 36px rgba(255,46,126,.55),inset 0 2px 8px rgba(255,255,255,.85);display:grid;place-items:center;animation:logoPulse 2.6s ease-in-out infinite}
+.muse-logo svg{width:58px;height:58px;overflow:visible}
+.muse-logo .orbit-ring{transform-origin:50% 50%;animation:logoSpin 7s linear infinite}
+.muse-logo .spark{transform-origin:50% 50%;animation:logoSpark 2.6s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{transform:scale(1);box-shadow:0 14px 36px rgba(255,46,126,.5),inset 0 2px 8px rgba(255,255,255,.85)}50%{transform:scale(1.07);box-shadow:0 18px 48px rgba(255,46,126,.8),0 0 34px rgba(255,122,89,.65),inset 0 2px 8px rgba(255,255,255,.9)}}
+@keyframes logoSpin{from{transform:rotate(-18deg)}to{transform:rotate(342deg)}}
+@keyframes logoSpark{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:1}}
+.install-hint{font-size:.82rem;opacity:.85}
+.copyright-line{font-size:.8rem;opacity:.8;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,460px);
+padding:16px 20px;border-radius:24px;text-align:center;line-height:1.55;font-size:.95rem;transition:transform .45s}
+.toast.on{transform:translate(-50%,0)}
+
+/* Muse-like calm chat UI */
+nav{z-index:30}
+.chat{border-radius:30px;padding:8px 22px 20px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:0 18px 50px rgba(40,0,18,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.chat-head{padding:16px 2px 14px}
+.orb{width:44px;height:44px}
+.msgs{height:400px;padding:22px 2px;gap:18px}
+.msg{max-width:86%;font-size:1rem;line-height:1.65}
+.msg.bot{background:transparent;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:2px 4px 2px 52px;position:relative;border-radius:0}
+.msg.bot::before{content:"";position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#ffb3cd 34%,#ff2e7e 68%,#8f103f);box-shadow:0 6px 16px rgba(255,46,126,.45)}
+.msg.me{border-radius:24px 24px 8px 24px;padding:12px 18px}
+.typing{margin-left:52px;background:rgba(255,255,255,.14)}
+.chips{padding:2px 0 14px 52px}
+.chip{background:transparent;border:1.5px dotted rgba(255,255,255,.65);font-weight:500;padding:8px 14px}
+.chip:hover{background:rgba(255,255,255,.16)}
+.composer{align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:6px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(40,0,18,.28)}
+.composer input{background:transparent;border:none;padding:12px 10px}
+.composer input:focus{outline:none}
+.composer .tool{width:42px;height:42px;background:transparent;border:none;font-size:1.05rem}
+.composer .tool:hover{background:rgba(255,255,255,.16)}
+.composer .tool.on{background:linear-gradient(130deg,var(--acc),var(--acc2))}
+#send{width:46px;height:46px}
+@media(max-width:640px){
+ nav{position:relative;top:0;margin-top:10px}
+ html{scroll-padding-top:20px}section,.chat,.py{scroll-margin-top:20px}
+ .nav-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px;padding:8px 12px}
+ .nav-in::-webkit-scrollbar{display:none}
+ .nav-links{width:auto;margin-left:auto;flex-wrap:nowrap}
+ .nav-links a{white-space:nowrap}
+ .chips{padding-left:0}.msg.bot{padding-left:46px}.msgs{height:360px}
+ .chat{padding:4px 14px 16px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -171,37 +235,40 @@ html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!impor
 <nav><div class="nav-in glass">
   <div class="logo">RASPBERRY<span>.</span></div>
   <div class="nav-links">
-    <a href="#orbitai">OrbitAi</a><a href="#comics">Comics</a><a href="#universes">Universes</a>
+    <a href="#orbitai">OrbitAi</a><a href="#comics" data-i18n="navComics">Comics</a><a href="#universes" data-i18n="navUniverses">Universes</a>
     <div class="mode-pill" role="group" aria-label="Colour mode">
-      <button type="button" id="modeColour">Colour</button><button type="button" id="modeDark">Dark</button>
+      <button type="button" id="modeColour" data-i18n="colour">Colour</button><button type="button" id="modeDark" data-i18n="dark">Dark</button>
+    </div>
+    <div class="lang-pill" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="bn">বাংলা</button>
     </div>
   </div>
 </div></nav>
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Srijon Ghosh · Berry Universe</div>
+    <div class="eyebrow" data-i18n="eyebrow">Srijon Ghosh · Berry Universe</div>
     <h1>RASPBERRY</h1>
-    <p class="tag">Meet <b>OrbitAi</b> — my lightweight AI agent, floating in a glass orbit. Ask it about my comics, portraits and pastel galaxies. Every comic I have ever made lives here too.</p>
+    <p class="tag" data-i18n-html="tag">Meet <b>OrbitAi</b> — my small AI friend. Ask about my comics, portraits and art. All my comics live here too.</p>
     <div class="hero-cta">
-      <a class="btn btn-main" href="#orbitai">Chat with OrbitAi</a>
-      <a class="btn btn-glass" href="#comics">Read the comics</a>
+      <a class="btn btn-main" href="#orbitai" data-i18n="chatBtn">Chat with OrbitAi</a>
+      <a class="btn btn-glass" href="#comics" data-i18n="readBtn">Read the comics</a>
     </div>
   </header>
 
   <div class="stats" id="stats">
-    <div class="stat glass reveal"><div class="ic">📚</div><h3>Comics in the library</h3><div class="big">6</div>
+    <div class="stat glass reveal"><div class="ic">📚</div><h3 data-i18n="statComics">Comics in the library</h3><div class="big">6</div>
       <svg width="120" height="26" viewBox="0 0 120 26"><polyline points="0,20 20,14 40,17 60,8 80,11 100,4 120,7" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-    <div class="stat glass reveal"><div class="ic">🍓</div><h3>Berry universes</h3><div class="big">3</div>
+    <div class="stat glass reveal"><div class="ic">🍓</div><h3 data-i18n="statBerry">Berry universes</h3><div class="big">3</div>
       <svg width="120" height="26" viewBox="0 0 120 26"><polyline points="0,22 30,22 45,10 70,10 85,4 120,4" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-    <div class="stat glass reveal"><div class="ic">🤖</div><h3>OrbitAi agent</h3><div class="big">24<small>/7</small></div>
+    <div class="stat glass reveal"><div class="ic">🤖</div><h3 data-i18n="statAgent">OrbitAi agent</h3><div class="big">24<small>/7</small></div>
       <svg width="120" height="26" viewBox="0 0 120 26"><polyline points="0,14 15,6 30,18 45,8 60,16 75,6 90,14 105,8 120,12" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-    <div class="stat glass reveal"><div class="ic">🔑</div><h3>API key needed</h3><div class="big">0</div>
+    <div class="stat glass reveal"><div class="ic">🔑</div><h3 data-i18n="statKey">API key needed</h3><div class="big">0</div>
       <svg width="120" height="26" viewBox="0 0 120 26"><g fill="#fff"><circle cx="6" cy="13" r="3"/><circle cx="26" cy="13" r="3" opacity=".7"/><circle cx="46" cy="13" r="3" opacity=".5"/><circle cx="66" cy="13" r="3" opacity=".35"/><circle cx="86" cy="13" r="3" opacity=".2"/></g></svg></div>
   </div>
 
   <section id="orbitai">
-    <div class="sec-head reveal"><h2>OrbitAi</h2><p>A tiny agent with a big memory of my art universe.</p></div>
+    <div class="sec-head reveal"><h2>OrbitAi</h2><p data-i18n="orbitSub">A small AI friend who knows my art world.</p></div>
     <div class="chat glass reveal">
       <div class="chat-head">
         <div class="orb"></div>
@@ -209,23 +276,23 @@ html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!impor
         <button class="key-btn" id="keyToggle" type="button">🔑 API key</button>
       </div>
       <div class="power-row">
-        <span class="power-label">Power</span>
+        <span class="power-label" data-i18n="power">Power</span>
         <div class="power-pill" role="group" aria-label="OrbitAi power mode">
           <button type="button" data-power="high">⚡ High</button><button type="button" data-power="medium">◐ Medium</button><button type="button" data-power="low">➤ Low</button>
         </div>
         <span class="power-note" id="powerNote"></span>
       </div>
       <div class="key-box" id="keyBox">
-        <p>OrbitAi runs on <b>Google Gemini</b> through Srijon's private Cloudflare Worker — <b>no API key needed</b>, the key never reaches your browser. Optional: paste your own Gemini key as a backup (stored only in your browser). Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+        <p data-i18n-html="keyBox">OrbitAi uses <b>Google Gemini</b> through Srijon's private server. <b>No API key is needed.</b> The key never comes to your browser. If you want, add your own Gemini key as a backup. It stays in your browser only. Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
         <div class="key-row">
           <input id="keyInput" type="password" placeholder="AIza..." autocomplete="off">
-          <button id="keySave" type="button">Save key</button>
-          <button id="keyClear" type="button">Remove</button>
+          <button id="keySave" type="button" data-i18n="saveKey">Save key</button>
+          <button id="keyClear" type="button" data-i18n="remove">Remove</button>
         </div>
       </div>
       <div class="msgs" id="msgs"></div>
       <div class="chips" id="chips"></div>
-      <div class="img-preview" id="imgPreview"><img id="imgThumb" alt="Attached image preview"><span>Image attached — OrbitAi will look at it 👀</span><button type="button" id="imgRemove">Remove</button></div>
+      <div class="img-preview" id="imgPreview"><img id="imgThumb" alt="Attached image preview"><span data-i18n="imgAttached">Image added. OrbitAi will look at it 👀</span><button type="button" id="imgRemove" data-i18n="remove">Remove</button></div>
       <form class="composer" id="composer">
         <button class="tool" id="attachBtn" type="button" aria-label="Attach image" title="Attach image">🖼️</button>
         <button class="tool" id="micBtn" type="button" aria-label="Voice input" title="Voice input">🎙️</button>
@@ -234,17 +301,17 @@ html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!impor
         <button id="send" type="submit" aria-label="Send">➤</button>
       </form>
       <input id="fileInput" type="file" accept="image/*" hidden>
-      <p class="note">No key needed · ⚡ High = smartest · ◐ Medium = balanced · ➤ Low = fastest · Try: “high power mode”, “dark mode koro”, “reset site”</p>
+      <p class="note" data-i18n="note">No key needed · ⚡ High = smartest · ◐ Medium = balanced · ➤ Low = fastest · Try: “high power mode”, “dark mode”, “reset site”</p>
     </div>
   </section>
 
   <section id="comics">
-    <div class="sec-head reveal"><h2>The Comics Library</h2><p>All of Srijon's comics, in one glass shelf.</p></div>
+    <div class="sec-head reveal"><h2 data-i18n="comicsTitle">The Comics Library</h2><p data-i18n="comicsSub">All of Srijon's comics, in one place.</p></div>
     <div class="grid" id="comicGrid"></div>
   </section>
 
   <section id="python">
-    <div class="sec-head reveal"><h2>Python Orbit</h2><p>Real Python, running inside your browser — press Run.</p></div>
+    <div class="sec-head reveal"><h2>Python Orbit</h2><p data-i18n="pySub">Real Python in your browser. Press Run.</p></div>
     <div class="py glass reveal">
       <textarea id="pyCode" spellcheck="false">import math
 
@@ -262,36 +329,50 @@ for t in range(0, 360, 30):
     print(" " * x + "🍓")</textarea>
       <div class="row">
         <button class="btn btn-main" id="pyRun" type="button" style="border:none;cursor:pointer;font:inherit">▶ Run Python</button>
-        <span class="hint">First run loads Pyodide (~a few seconds). Code never leaves your device.</span>
+        <span class="hint" data-i18n="pyHint">First run takes a few seconds. Your code stays on your device.</span>
       </div>
-      <pre id="pyOut">Output will appear here…</pre>
+      <pre id="pyOut" data-i18n="pyOut">Output will appear here…</pre>
     </div>
   </section>
 
   <section id="universes">
-    <div class="sec-head reveal"><h2>The Berry Universes</h2><p>Three sites, one artist.</p></div>
+    <div class="sec-head reveal"><h2 data-i18n="uniTitle">The Berry Universes</h2><p data-i18n="uniSub">Three sites, one artist.</p></div>
     <div class="universes">
       <a class="uni glass reveal" href="https://orbitarchives.github.io/Blackberry-/">
-        <h3>BLACKBERRY</h3><p>Realistic charcoal &amp; graphite portraits — monochrome, moody, hand-drawn. Home of @orbit.archives.</p>
-        <span class="go">Enter Blackberry →</span></a>
+        <h3>BLACKBERRY</h3><p data-i18n="blackberryP">Real charcoal and graphite portraits, drawn by hand. Home of @orbit.archives.</p>
+        <span class="go" data-i18n="enterBlackberry">Enter Blackberry →</span></a>
       <a class="uni glass reveal" href="https://orbitarchives.github.io/Cranberry/">
-        <h3>CRANBERRY</h3><p>COTTON NEBULA — pixels and fluid watercolours, floating in pastel galaxies. Home of @cotton.nebula.</p>
-        <span class="go">Enter Cranberry →</span></a>
+        <h3>CRANBERRY</h3><p data-i18n="cranberryP">COTTON NEBULA — soft watercolours in pastel galaxies. Home of @cotton.nebula.</p>
+        <span class="go" data-i18n="enterCranberry">Enter Cranberry →</span></a>
       <a class="uni glass reveal" href="https://www.instagram.com/orbit.archives/" target="_blank" rel="noopener">
-        <h3>@orbit.archives</h3><p>Portrait art on Instagram — process reels, finished pieces and commissions via DM.</p>
-        <span class="go">Follow →</span></a>
+        <h3>@orbit.archives</h3><p data-i18n="orbitP">Portrait art on Instagram. For a commission, send a DM.</p>
+        <span class="go" data-i18n="follow">Follow →</span></a>
       <a class="uni glass reveal" href="https://www.instagram.com/cotton.nebula/" target="_blank" rel="noopener">
-        <h3>@cotton.nebula</h3><p>Watercolours and comics on Instagram — new chapters drop here first.</p>
-        <span class="go">Follow →</span></a>
+        <h3>@cotton.nebula</h3><p data-i18n="cottonP">Watercolours and comics on Instagram. New chapters come here first.</p>
+        <span class="go" data-i18n="follow">Follow →</span></a>
     </div>
   </section>
 
   <footer>
-    © 2026 RASPBERRY · Created by Srijon Ghosh<br>
+    <div class="thanks">
+      <button class="muse-logo" id="installBtn" type="button" aria-label="Install Raspberry app" title="Tap to install Raspberry">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g class="orbit-ring"><ellipse cx="50" cy="50" rx="46" ry="17" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/><circle cx="93" cy="42" r="4.5" fill="#fff"/></g>
+          <path class="spark" d="M50 22 L56 44 L78 50 L56 56 L50 78 L44 56 L22 50 L44 44 Z" fill="#fff"/>
+          <circle cx="50" cy="50" r="5" fill="#ff2e7e"/>
+        </svg>
+      </button>
+      <div>
+        <div class="thanks-text" data-i18n="thanks">Special thanks to Muse</div>
+        <div class="install-hint" data-i18n="installHint">Tap the glowing logo to install Raspberry</div>
+      </div>
+    </div>
+    <div class="copyright-line" data-i18n="copyright">All copyright reserved to RASPBERRY</div>
+    <div>© 2026 RASPBERRY · <span data-i18n="createdBy">Created by Srijon Ghosh</span></div>
     <a href="https://orbitarchives.github.io/Blackberry-/">BLACKBERRY</a> · <a href="https://orbitarchives.github.io/Cranberry/">CRANBERRY</a> · <a href="https://www.instagram.com/orbit.archives/">@orbit.archives</a> · <a href="https://www.instagram.com/cotton.nebula/">@cotton.nebula</a>
-    <div style="font-size:.72rem;opacity:.75;margin-top:10px">All copyright reserved to RASPBERRY · Special thanks to Muse</div>
   </footer>
 </div>
+<div class="toast glass" id="toast" role="status"></div>
 
 <script>
 const COMICS=[
@@ -318,19 +399,19 @@ const KB=[
  {k:["bloom","planted"],a:"Bloom Where We Are Planted is a gentle graphic novel about growing where life plants you 🌸 See the Comics Library above."},
  {k:["neon","mind"],a:"NEON//MIND Issue #01 — neon-soaked streets and a mind that won't stay quiet. Cover is in the Comics Library ⚡"},
  {k:["capricorn","cosmic"],a:"Capricorn: A Cosmic Saga — cover art by Srijon. The Crown. The Anxiety. The Cage. 👑"},
- {k:["comic","comics","ki ki","library","golpo"],a:"Srijon-er comics: Echoes of the Void, Param Bilambkari, Kalo Goyenda, Bloom Where We Are Planted, NEON//MIND ar Capricorn. Sobgulo ei page-er Comics Library-te ache 📚"},
- {k:["commission","portrait","order","price","dam","kinbo","draw"],a:"Charcoal portrait commission-er jonno @orbit.archives-e Instagram DM koro — Srijon nijei reply korbe 🖤 Price niye ami guess kori na, DM-ei thik hobe."},
+ {k:["comic","comics","ki ki","library","golpo"],a:"Srijon's comics are: Echoes of the Void, Param Bilambkari, Kalo Goyenda, Bloom Where We Are Planted, NEON//MIND and Capricorn. All are in the Comics Library on this page 📚"},
+ {k:["commission","portrait","order","price","dam","kinbo","draw"],a:"For a charcoal portrait commission, send a DM to @orbit.archives on Instagram. Srijon will reply himself 🖤 I do not guess prices. Please ask in DM."},
  {k:["blackberry","charcoal","graphite"],a:"BLACKBERRY is Srijon's charcoal & graphite portrait universe: https://orbitarchives.github.io/Blackberry-/ 🖤"},
  {k:["cranberry","cotton","watercolour","watercolor","pastel"],a:"CRANBERRY is COTTON NEBULA — pastel watercolours and comics: https://orbitarchives.github.io/Cranberry/ 🌌"},
- {k:["instagram","follow","id"],a:"Follow Srijon: @orbit.archives (charcoal portraits) ar @cotton.nebula (watercolours + comics) 📸"},
+ {k:["instagram","follow","id"],a:"Follow Srijon: @orbit.archives for charcoal portraits, and @cotton.nebula for watercolours and comics 📸"},
  {k:["srijon","artist","ke ","who"],a:"Srijon Ghosh is a self-taught artist — realistic charcoal portraits, pastel watercolours, and original comics like Echoes of the Void. This whole berry universe is his 🍓"},
- {k:["hello","hi","hey","hola","kemon","valo"],a:"Hello! Ami OrbitAi 🍓 Srijon-er art, comics ba commission niye kichu jante chao?"},
- {k:["api","key","gemini","worker"],a:"API key lagbe na 🍓 OrbitAi Srijon-er private Cloudflare Worker diye Gemini-te chole — key kokhono browser-e ashe na. Chaile upore 🔑 button-e nijer key backup hisebe bosate paro."},
- {k:["dark mode","colour mode","color mode","accent","manage","command"],a:"Ami website manage-o korte pari ✨ Bolo: dark mode koro / colour mode koro / accent violet koro / text boro koro / animation off koro / blur barano / corner sharp koro / comics lukao / reset site."},
- {k:["image","chhobi","photo","picture","attach"],a:"Chhobi pathate chat-er 🖼️ button chapao — ami chhobita dekhe bolte parbo ki ache, art hole feedback-o debo 👀"},
- {k:["voice","mic","kotha","bolbe","speak","audio"],a:"🎙️ button chepe kotha bolo, ami shune uttor debo. 🔊 button on korle ami uttor mukheo bolbo!"},
- {k:["power","high power","medium","low power","fast","smart"],a:"Power mode 3-te ⚡ High = smartest (Gemini Pro), ◐ Medium = balanced fast, ➤ Low = fastest/lightest. Uporer pill theke bodlao, ba bolo: high power mode / medium mode / low power."},
- {k:["caption","golpo","story","idea","likhte"],a:"Caption, golpo, comic idea — sob likhte pari ✍️ Bolo ki niye chai, jemon: charcoal portrait-er jonno ekta caption dao."}
+ {k:["hello","hi","hey","hola","kemon","valo"],a:"Hello! I am OrbitAi 🍓 Ask me about Srijon's art, comics or commissions."},
+ {k:["api","key","gemini","worker"],a:"You do not need an API key 🍓 OrbitAi runs on Gemini through Srijon's private server. The key never comes to your browser."},
+ {k:["dark mode","colour mode","color mode","accent","manage","command"],a:"I can also change this website ✨ Try: dark mode, colour mode, accent violet, bigger text, animation off, more blur, sharp corners, hide comics, reset site."},
+ {k:["image","chhobi","photo","picture","attach"],a:"Tap the 🖼️ button to send a picture. I will look at it and tell you what I see 👀"},
+ {k:["voice","mic","kotha","bolbe","speak","audio"],a:"Tap 🎙️ and speak. I will listen and reply. Turn on 🔊 and I will speak my reply too!"},
+ {k:["power","high power","medium","low power","fast","smart"],a:"There are 3 power modes. ⚡ High is smartest. ◐ Medium is balanced. ➤ Low is fastest. Use the pill above, or say: high power mode, medium mode, low power."},
+ {k:["caption","golpo","story","idea","likhte"],a:"I can write captions, stories and comic ideas ✍️ Tell me what you need. For example: give me a caption for a charcoal portrait."}
 ];
 /* ---- site management state ---- */
 const root=document.documentElement;
@@ -352,14 +433,14 @@ if(localStorage.getItem('raspberry_anim')==='off')root.classList.add('no-anim');
 if(localStorage.getItem('raspberry_blur'))root.style.setProperty('--blur',localStorage.getItem('raspberry_blur')+'px');
 if(localStorage.getItem('raspberry_radius'))root.style.setProperty('--radius',localStorage.getItem('raspberry_radius')+'px');
 const POWER_CHAINS={high:['gemini-3.8-pro','gemini-3.8-flash'],medium:['gemini-3.8-flash','gemini-3.8-pro'],low:['gemini-3.8-flash-lite','gemini-3.8-flash']};
-const POWER_NOTES={high:'⚡ High — smartest brain (Pro), majhe majhe slow hote pare',medium:'◐ Medium — balanced, fast ar reliable',low:'➤ Low — fastest/lightest, chhoto uttorer jonno best'};
+const POWER_NOTES={high:'⚡ High — smartest brain. It can be a little slow.',medium:'◐ Medium — balanced, fast and reliable',low:'➤ Low — fastest and lightest, best for short answers'};
 let power=localStorage.getItem('orbitai_power');if(!POWER_CHAINS[power])power='medium';
 function setPower(p){if(!POWER_CHAINS[p])return false;power=p;localStorage.setItem('orbitai_power',p);
   document.querySelectorAll('.power-pill button').forEach(b=>b.classList.toggle('on',b.dataset.power===p));
   document.getElementById('powerNote').textContent=POWER_NOTES[p];
   const m=document.getElementById('mode');if(m)m.textContent='Full AI · '+p+' power · no key needed';return true;}
 document.querySelectorAll('.power-pill button').forEach(b=>b.onclick=()=>{setPower(b.dataset.power);
-  addMsg(POWER_NOTES[power]+' — ekhon theke ei power-e cholbo 🍓','bot');});
+  addMsg(POWER_NOTES[power]+' — I will use this power now 🍓','bot');});
 setPower(power);
 function siteCommand(q){
   const s=q.toLowerCase();
@@ -529,7 +610,7 @@ document.getElementById('keyClear').onclick=()=>{
   addMsg('Backup key removed. Ami private Worker diyei cholbo 🍓','bot');
 };
 refreshMode();
-addMsg("Hello, ami OrbitAi 🍓 Power mode choose koro upore: ⚡ High smartest, ◐ Medium balanced, ➤ Low fastest. Chhobi bujhi 🖼️, kotha shuni 🎙️ ar boli 🔊. Bolo “high power mode” ba “dark mode koro” — website-o manage kori!","bot");
+
 /* ---- Python playground (Pyodide, lazy) ---- */
 let pyodide=null,pyLoading=false;
 document.getElementById('pyRun').onclick=async()=>{
@@ -555,6 +636,45 @@ document.getElementById('pyRun').onclick=async()=>{
 };
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- language: English / Hindi / Bengali ---- */
+const I18N={
+en:{navComics:'Comics',navUniverses:'Universes',colour:'Colour',dark:'Dark',eyebrow:'Srijon Ghosh · Berry Universe',tag:'Meet <b>OrbitAi</b> — my small AI friend. Ask about my comics, portraits and art. All my comics live here too.',chatBtn:'Chat with OrbitAi',readBtn:'Read the comics',statComics:'Comics in the library',statBerry:'Berry universes',statAgent:'OrbitAi agent',statKey:'API key needed',orbitSub:'A small AI friend who knows my art world.',power:'Power',keyBox:'OrbitAi uses <b>Google Gemini</b> through Srijon\'s private server. <b>No API key is needed.</b> The key never comes to your browser. If you want, add your own Gemini key as a backup. It stays in your browser only. Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.',saveKey:'Save key',remove:'Remove',imgAttached:'Image added. OrbitAi will look at it 👀',note:'No key needed · ⚡ High = smartest · ◐ Medium = balanced · ➤ Low = fastest · Try: “high power mode”, “dark mode”, “reset site”',comicsTitle:'The Comics Library',comicsSub:'All of Srijon\'s comics, in one place.',pySub:'Real Python in your browser. Press Run.',pyHint:'First run takes a few seconds. Your code stays on your device.',pyOut:'Output will appear here…',uniTitle:'The Berry Universes',uniSub:'Three sites, one artist.',blackberryP:'Real charcoal and graphite portraits, drawn by hand. Home of @orbit.archives.',cranberryP:'COTTON NEBULA — soft watercolours in pastel galaxies. Home of @cotton.nebula.',orbitP:'Portrait art on Instagram. For a commission, send a DM.',cottonP:'Watercolours and comics on Instagram. New chapters come here first.',enterBlackberry:'Enter Blackberry →',enterCranberry:'Enter Cranberry →',follow:'Follow →',thanks:'Special thanks to Muse',installHint:'Tap the glowing logo to install Raspberry',copyright:'All copyright reserved to RASPBERRY',createdBy:'Created by Srijon Ghosh',placeholder:'Ask OrbitAi anything…',greeting:'Hello, I am OrbitAi 🍓 Choose a power above: ⚡ High is smartest, ◐ Medium is balanced, ➤ Low is fastest. I can see images 🖼️, listen 🎙️ and speak 🔊. Say “dark mode” and I will change this website too!',chips:['Tell me about Echoes of the Void','High power mode','Dark mode','Give me a portrait caption','Reset site'],langName:'simple English'},
+hi:{navComics:'कॉमिक्स',navUniverses:'यूनिवर्स',colour:'रंग',dark:'डार्क',eyebrow:'सृजन घोष · बेरी यूनिवर्स',tag:'मिलिए <b>OrbitAi</b> से — मेरा छोटा AI दोस्त। मेरे कॉमिक्स, पोर्ट्रेट और आर्ट के बारे में पूछिए। मेरे सारे कॉमिक्स भी यहीं हैं।',chatBtn:'OrbitAi से बात करें',readBtn:'कॉमिक्स पढ़ें',statComics:'लाइब्रेरी में कॉमिक्स',statBerry:'बेरी यूनिवर्स',statAgent:'OrbitAi एजेंट',statKey:'API key चाहिए',orbitSub:'एक छोटा AI दोस्त जो मेरी आर्ट दुनिया जानता है।',power:'पावर',keyBox:'OrbitAi सृजन के private server से <b>Google Gemini</b> चलाता है। <b>API key की ज़रूरत नहीं है।</b> Key आपके browser में कभी नहीं आती। चाहें तो backup के लिए अपनी Gemini key जोड़ सकते हैं। वह सिर्फ़ आपके browser में रहेगी। Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>।',saveKey:'Key सेव करें',remove:'हटाएँ',imgAttached:'Image जुड़ गई। OrbitAi इसे देखेगा 👀',note:'Key नहीं चाहिए · ⚡ High = सबसे स्मार्ट · ◐ Medium = संतुलित · ➤ Low = सबसे तेज़ · बोलिए: “high power mode”, “dark mode”, “reset site”',comicsTitle:'कॉमिक्स लाइब्रेरी',comicsSub:'सृजन के सारे कॉमिक्स, एक ही जगह।',pySub:'आपके browser में असली Python। Run दबाइए।',pyHint:'पहली बार कुछ seconds लगेंगे। आपका code आपके device पर रहता है।',pyOut:'Output यहाँ आएगा…',uniTitle:'बेरी यूनिवर्स',uniSub:'तीन sites, एक artist।',blackberryP:'हाथ से बने असली charcoal और graphite portraits। @orbit.archives का घर।',cranberryP:'COTTON NEBULA — pastel galaxies में soft watercolours। @cotton.nebula का घर।',orbitP:'Instagram पर portrait art। Commission के लिए DM भेजिए।',cottonP:'Instagram पर watercolours और comics। नए chapters पहले यहाँ आते हैं।',enterBlackberry:'Blackberry खोलें →',enterCranberry:'Cranberry खोलें →',follow:'Follow करें →',thanks:'Muse को विशेष धन्यवाद',installHint:'Raspberry install करने के लिए चमकते logo पर tap करें',copyright:'सभी copyright RASPBERRY के पास सुरक्षित हैं',createdBy:'सृजन घोष द्वारा बनाया गया',placeholder:'OrbitAi से कुछ भी पूछिए…',greeting:'नमस्ते, मैं OrbitAi हूँ 🍓 ऊपर power चुनिए: ⚡ High सबसे स्मार्ट, ◐ Medium संतुलित, ➤ Low सबसे तेज़। मैं image देख सकता हूँ 🖼️, सुन सकता हूँ 🎙️ और बोल सकता हूँ 🔊। “dark mode” बोलिए, मैं यह website भी बदल दूँगा!',chips:['Echoes of the Void के बारे में बताओ','High power mode','Dark mode','Portrait के लिए caption दो','Reset site'],langName:'simple Hindi (Devanagari script)'},
+bn:{navComics:'কমিকস',navUniverses:'ইউনিভার্স',colour:'রঙ',dark:'ডার্ক',eyebrow:'সৃজন ঘোষ · বেরি ইউনিভার্স',tag:'দেখা করুন <b>OrbitAi</b>-এর সঙ্গে — আমার ছোট AI বন্ধু। আমার কমিকস, পোর্ট্রেট আর আর্ট নিয়ে জিজ্ঞেস করুন। আমার সব কমিকসও এখানেই আছে।',chatBtn:'OrbitAi-এর সঙ্গে কথা বলুন',readBtn:'কমিকস পড়ুন',statComics:'লাইব্রেরিতে কমিকস',statBerry:'বেরি ইউনিভার্স',statAgent:'OrbitAi এজেন্ট',statKey:'API key লাগবে',orbitSub:'একটি ছোট AI বন্ধু, যে আমার আর্টের জগৎ চেনে।',power:'পাওয়ার',keyBox:'OrbitAi সৃজনের private server দিয়ে <b>Google Gemini</b> চালায়। <b>API key লাগবে না।</b> Key কখনো আপনার browser-এ আসে না। চাইলে backup হিসেবে নিজের Gemini key যোগ করতে পারেন। সেটা শুধু আপনার browser-এই থাকবে। Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>।',saveKey:'Key সেভ করুন',remove:'সরান',imgAttached:'ছবি যোগ হয়েছে। OrbitAi দেখবে 👀',note:'Key লাগবে না · ⚡ High = সবচেয়ে স্মার্ট · ◐ Medium = ব্যালান্সড · ➤ Low = সবচেয়ে দ্রুত · বলুন: “high power mode”, “dark mode”, “reset site”',comicsTitle:'কমিকস লাইব্রেরি',comicsSub:'সৃজনের সব কমিকস, এক জায়গায়।',pySub:'আপনার browser-এই আসল Python। Run চাপুন।',pyHint:'প্রথমবার কয়েক সেকেন্ড লাগবে। আপনার code আপনার device-এই থাকে।',pyOut:'Output এখানে আসবে…',uniTitle:'বেরি ইউনিভার্স',uniSub:'তিনটি site, একজন artist।',blackberryP:'হাতে আঁকা আসল charcoal আর graphite portraits। @orbit.archives-এর বাড়ি।',cranberryP:'COTTON NEBULA — pastel galaxy-তে নরম watercolours। @cotton.nebula-র বাড়ি।',orbitP:'Instagram-এ portrait art। Commission-এর জন্য DM পাঠান।',cottonP:'Instagram-এ watercolours আর comics। নতুন chapter আগে এখানেই আসে।',enterBlackberry:'Blackberry খুলুন →',enterCranberry:'Cranberry খুলুন →',follow:'Follow করুন →',thanks:'Muse-কে বিশেষ ধন্যবাদ',installHint:'Raspberry install করতে জ্বলজ্বলে logo-তে tap করুন',copyright:'সব copyright RASPBERRY-র কাছে সংরক্ষিত',createdBy:'সৃজন ঘোষের তৈরি',placeholder:'OrbitAi-কে যেকোনো কিছু জিজ্ঞেস করুন…',greeting:'হ্যালো, আমি OrbitAi 🍓 উপরে power বেছে নিন: ⚡ High সবচেয়ে স্মার্ট, ◐ Medium ব্যালান্সড, ➤ Low সবচেয়ে দ্রুত। আমি ছবি দেখতে পারি 🖼️, শুনতে পারি 🎙️, বলতেও পারি 🔊। “dark mode” বললেই এই website-ও বদলে দেব!',chips:['Echoes of the Void নিয়ে বলো','High power mode','Dark mode','Portrait-এর জন্য caption দাও','Reset site'],langName:'simple Bengali (Bengali script)'}
+};
+let lang=localStorage.getItem('raspberry_lang');if(!I18N[lang])lang='en';
+function applyLang(l,announce){
+  lang=I18N[l]?l:'en';localStorage.setItem('raspberry_lang',lang);
+  const d=I18N[lang];document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k];});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;if(d[k])el.innerHTML=d[k];});
+  input.placeholder=d.placeholder;
+  document.querySelectorAll('.lang-pill button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  chipsEl.innerHTML='';
+  d.chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
+    b.onclick=()=>ask(c);chipsEl.appendChild(b);});
+  history[0]={role:'system',content:SYSTEM+'\nReply language: '+d.langName+', unless the user writes in another language.'};
+  if(announce)addMsg(d.greeting,'bot');
+}
+document.querySelectorAll('.lang-pill button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang,true));
+applyLang(lang,false);
+addMsg(I18N[lang].greeting,'bot');
+/* ---- PWA install ---- */
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+const toast=document.getElementById('toast');let toastTimer=null;
+function showToast(html){toast.innerHTML=html;toast.classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),7000);}
+document.getElementById('installBtn').onclick=async()=>{
+  if(installPrompt){installPrompt.prompt();const r=await installPrompt.userChoice;
+    if(r.outcome==='accepted')showToast('🍓 Raspberry is installing. Welcome home!');
+    installPrompt=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  showToast(ios?'📱 <b>Install Raspberry:</b> tap the Share button below, then “Add to Home Screen”.'
+               :'📱 <b>Install Raspberry:</b> open the browser menu (⋮), then “Install app” / “Add to Home Screen”.');
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
