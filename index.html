@@ -80,6 +80,12 @@ box-shadow:0 10px 26px rgba(255,46,126,.55),inset 0 2px 6px rgba(255,255,255,.8)
 .chat-head h3{font-size:1.25rem}
 .chat-head small{color:#ffd3e2;display:block;font-size:.85rem}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:5px;box-shadow:0 0 10px #4ade80}
+.power-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 2px;position:relative;z-index:1}
+.power-label{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.power-pill{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+.power-pill button{font:inherit;font-size:.86rem;font-weight:700;color:#fff;background:transparent;border:none;padding:8px 15px;border-radius:999px;cursor:pointer;opacity:.68;white-space:nowrap}
+.power-pill button.on{background:linear-gradient(125deg,var(--acc),var(--acc2));opacity:1;box-shadow:0 6px 18px rgba(255,46,126,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.power-note{font-size:.82rem;color:#ffd3e2}
 .key-btn{margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:999px;cursor:pointer}
 .key-box{display:none;margin-top:14px;padding:16px;border-radius:18px;background:rgba(40,2,18,.35);border:1px solid rgba(255,255,255,.25);position:relative;z-index:1}
 .key-box.open{display:block}
@@ -202,6 +208,13 @@ html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!impor
         <div><h3>OrbitAi</h3><small><span class="dot"></span><span id="mode">Full AI · no key needed</span></small></div>
         <button class="key-btn" id="keyToggle" type="button">🔑 API key</button>
       </div>
+      <div class="power-row">
+        <span class="power-label">Power</span>
+        <div class="power-pill" role="group" aria-label="OrbitAi power mode">
+          <button type="button" data-power="high">⚡ High</button><button type="button" data-power="medium">◐ Medium</button><button type="button" data-power="low">➤ Low</button>
+        </div>
+        <span class="power-note" id="powerNote"></span>
+      </div>
       <div class="key-box" id="keyBox">
         <p>OrbitAi runs on <b>Google Gemini</b> through Srijon's private Cloudflare Worker — <b>no API key needed</b>, the key never reaches your browser. Optional: paste your own Gemini key as a backup (stored only in your browser). Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
         <div class="key-row">
@@ -221,7 +234,7 @@ html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!impor
         <button id="send" type="submit" aria-label="Send">➤</button>
       </form>
       <input id="fileInput" type="file" accept="image/*" hidden>
-      <p class="note">No key needed · Gemini Pro brain · image + voice · Try: “dark mode koro”, “animation off koro”, “reset site”</p>
+      <p class="note">No key needed · ⚡ High = smartest · ◐ Medium = balanced · ➤ Low = fastest · Try: “high power mode”, “dark mode koro”, “reset site”</p>
     </div>
   </section>
 
@@ -297,7 +310,7 @@ document.getElementById('comicGrid').innerHTML=COMICS.map(c=>
 const SYSTEM=`You are OrbitAi, a friendly lightweight AI agent on RASPBERRY, the website of artist Srijon Ghosh.
 About Srijon: charcoal/graphite portrait artist (@orbit.archives on Instagram), pastel watercolour + comics artist (@cotton.nebula). Websites: BLACKBERRY https://orbitarchives.github.io/Blackberry-/ (charcoal portraits), CRANBERRY https://orbitarchives.github.io/Cranberry/ (Cotton Nebula watercolours+comics), RASPBERRY is this site with the full comics library.
 Comics: Echoes of the Void (dark sci-fi psychological thriller, flooded Neo Calcutta 2097, memory-crime investigator Aarav Sen shares his body with Veyr and Noah, a fourth consciousness is coming; Season 1 "The Fourth Mind", Chapter One posted on @cotton.nebula); Param Bilambkari (পরম বিলম্বকারী, Bengali sci-fi about time, tea and an older time-thief self); Kalo Goyenda (কালো গোয়েন্দা, Bengali noir manga); Bloom Where We Are Planted (graphic novel); NEON//MIND Issue #01; Capricorn: A Cosmic Saga (cover art).
-Rules: reply in the user's language (Bengali, Banglish or English), short and warm, a little poetic. Never invent prices; for portrait commissions direct people to DM @orbit.archives on Instagram. If asked who made you: Srijon Ghosh built you into Raspberry, powered by Google Gemini via a private Cloudflare Worker. You can also help with art ideas, drawing tips, Instagram captions, story/comic writing, and looking at images users send. You can also manage this website by chat: dark/colour mode, accent colour (raspberry/violet/teal/gold/pink/blue/green), bigger/smaller text, animation on/off, glass blur more/less, rounded/sharp corners, hide/show comics/Python/stats, reset site — tell users these commands work.`;
+Rules: reply in the user's language (Bengali, Banglish or English), short and warm, a little poetic. Never invent prices; for portrait commissions direct people to DM @orbit.archives on Instagram. If asked who made you: Srijon Ghosh built you into Raspberry, powered by Google Gemini via a private Cloudflare Worker. You can also help with art ideas, drawing tips, Instagram captions, story/comic writing, and looking at images users send. You can also manage this website by chat: dark/colour mode, accent colour (raspberry/violet/teal/gold/pink/blue/green), bigger/smaller text, animation on/off, glass blur more/less, rounded/sharp corners, hide/show comics/Python/stats, reset site, and power modes (high power = smartest Pro brain, medium = balanced, low = fastest) — tell users these commands work.`;
 const KB=[
  {k:["echoes","void","aarav","veyr","noah","neo calcutta"],a:"Echoes of the Void is Srijon's dark sci-fi graphic novel — flooded Neo Calcutta, 2097. Memory-crime investigator Aarav Sen shares his body with Veyr and Noah… and a fourth mind is waking up. Chapter One is live on @cotton.nebula 🖤"},
  {k:["param","bilambkari","পরম","time","tea","somoy"],a:"Param Bilambkari (পরম বিলম্বকারী) is a Bengali sci-fi comic about time, tea, and facing your older time-thief self. Find it in the Comics Library above, or on @cotton.nebula ☕"},
@@ -316,6 +329,7 @@ const KB=[
  {k:["dark mode","colour mode","color mode","accent","manage","command"],a:"Ami website manage-o korte pari ✨ Bolo: dark mode koro / colour mode koro / accent violet koro / text boro koro / animation off koro / blur barano / corner sharp koro / comics lukao / reset site."},
  {k:["image","chhobi","photo","picture","attach"],a:"Chhobi pathate chat-er 🖼️ button chapao — ami chhobita dekhe bolte parbo ki ache, art hole feedback-o debo 👀"},
  {k:["voice","mic","kotha","bolbe","speak","audio"],a:"🎙️ button chepe kotha bolo, ami shune uttor debo. 🔊 button on korle ami uttor mukheo bolbo!"},
+ {k:["power","high power","medium","low power","fast","smart"],a:"Power mode 3-te ⚡ High = smartest (Gemini Pro), ◐ Medium = balanced fast, ➤ Low = fastest/lightest. Uporer pill theke bodlao, ba bolo: high power mode / medium mode / low power."},
  {k:["caption","golpo","story","idea","likhte"],a:"Caption, golpo, comic idea — sob likhte pari ✍️ Bolo ki niye chai, jemon: charcoal portrait-er jonno ekta caption dao."}
 ];
 /* ---- site management state ---- */
@@ -337,8 +351,21 @@ setFs(fs);
 if(localStorage.getItem('raspberry_anim')==='off')root.classList.add('no-anim');
 if(localStorage.getItem('raspberry_blur'))root.style.setProperty('--blur',localStorage.getItem('raspberry_blur')+'px');
 if(localStorage.getItem('raspberry_radius'))root.style.setProperty('--radius',localStorage.getItem('raspberry_radius')+'px');
+const POWER_CHAINS={high:['gemini-3.8-pro','gemini-3.8-flash'],medium:['gemini-3.8-flash','gemini-3.8-pro'],low:['gemini-3.8-flash-lite','gemini-3.8-flash']};
+const POWER_NOTES={high:'⚡ High — smartest brain (Pro), majhe majhe slow hote pare',medium:'◐ Medium — balanced, fast ar reliable',low:'➤ Low — fastest/lightest, chhoto uttorer jonno best'};
+let power=localStorage.getItem('orbitai_power');if(!POWER_CHAINS[power])power='medium';
+function setPower(p){if(!POWER_CHAINS[p])return false;power=p;localStorage.setItem('orbitai_power',p);
+  document.querySelectorAll('.power-pill button').forEach(b=>b.classList.toggle('on',b.dataset.power===p));
+  document.getElementById('powerNote').textContent=POWER_NOTES[p];
+  const m=document.getElementById('mode');if(m)m.textContent='Full AI · '+p+' power · no key needed';return true;}
+document.querySelectorAll('.power-pill button').forEach(b=>b.onclick=()=>{setPower(b.dataset.power);
+  addMsg(POWER_NOTES[power]+' — ekhon theke ei power-e cholbo 🍓','bot');});
+setPower(power);
 function siteCommand(q){
   const s=q.toLowerCase();
+  if(/high power|power high|high mode|full power|beshi power/.test(s)){setPower('high');return '⚡ High power mode on! Smartest Gemini Pro brain — boro proshno, golpo, caption-e best. Demand beshi thakle ektu slow hote pare.';}
+  if(/medium power|power medium|medium mode|majhari power/.test(s)){setPower('medium');return '◐ Medium power mode on! Balanced — fast ar reliable, rojkar chat-er jonno perfect.';}
+  if(/low power|power low|low mode|arrow power|kom power|fast mode/.test(s)){setPower('low');return '➤ Low power mode on! Fastest/lightest — chhoto proshne jhotpot uttor.';}
   if(/(dark|night|kalo) mode|dark koro|ondhokar/.test(s)){setMode('dark');return 'Dark mode on 🌑 Cinematic glass, just like the reference. Colour mode chaile bolo.';}
   if(/(colour|color|light|rongin) mode|colour koro|color koro/.test(s)){setMode('colour');return 'Colour mode on 🍓 Raspberry gradient fire elo!';}
   const am=s.match(/accent\s*(raspberry|violet|teal|gold|pink|blue|green)?\s*(raspberry|violet|teal|gold|pink|blue|green)/)||s.match(/(raspberry|violet|teal|gold|pink|blue|green)\s*(accent|colour|color|kor)/);
@@ -359,7 +386,7 @@ function siteCommand(q){
   if(/(show|dekhao|ferao).*(python)|python (show|dekhao)/.test(s)){const e=document.getElementById('python');e.style.display='';e.scrollIntoView({behavior:'smooth'});return 'Python Orbit fire elo 🐍';}
   if(/(hide|lukao|bondho).*(stat|tile|card gulo)|stats? (hide|lukao)/.test(s)){document.getElementById('stats').style.display='none';return 'Stat tile-gulo lukiye dilam 🙈 “Stats dekhao” bollei asbe.';}
   if(/(show|dekhao|ferao).*(stat|tile)|stats? (show|dekhao)/.test(s)){document.getElementById('stats').style.display='';return 'Stat tile-gulo fire elo 📊';}
-  if(/reset( site| koro)?|sob ager moto|default/.test(s)){['raspberry_mode','raspberry_accent','raspberry_fs','raspberry_anim','raspberry_blur','raspberry_radius'].forEach(k=>localStorage.removeItem(k));root.classList.remove('no-anim');root.style.setProperty('--blur','22px');root.style.setProperty('--radius','36px');setAccent('raspberry');setFs(16);setMode('colour');['comics','python','stats'].forEach(id=>document.getElementById(id).style.display='');return 'Site reset hoye geche 🍓 Sob ager moto!';}
+  if(/reset( site| koro)?|sob ager moto|default/.test(s)){['raspberry_mode','raspberry_accent','raspberry_fs','raspberry_anim','raspberry_blur','raspberry_radius','orbitai_power'].forEach(k=>localStorage.removeItem(k));setPower('medium');root.classList.remove('no-anim');root.style.setProperty('--blur','22px');root.style.setProperty('--radius','36px');setAccent('raspberry');setFs(16);setMode('colour');['comics','python','stats'].forEach(id=>document.getElementById(id).style.display='');return 'Site reset hoye geche 🍓 Sob ager moto!';}
   return null;
 }
 const msgs=document.getElementById('msgs'),input=document.getElementById('input'),sendBtn=document.getElementById('send');
@@ -441,7 +468,7 @@ async function ask(q){
   let reply=null;
   try{ /* 1) private Worker — no key needed */
     const r=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({messages:history.slice(1).slice(-30),image:img?{mimeType:img.mimeType,data:img.data}:undefined})});
+      body:JSON.stringify({messages:history.slice(1).slice(-30),power,image:img?{mimeType:img.mimeType,data:img.data}:undefined})});
     const data=await r.json();
     if(!r.ok||!data.reply) throw new Error(data.error||('HTTP '+r.status));
     reply=data.reply.trim();
@@ -451,17 +478,22 @@ async function ask(q){
       try{
         const contents=history.slice(1).slice(-30).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
         if(img&&contents.length)contents[contents.length-1].parts.push({inlineData:{mimeType:img.mimeType,data:img.data}});
-        let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-pro:generateContent',{method:'POST',
-          headers:{'Content-Type':'application/json','x-goog-api-key':key},
-          body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents,generationConfig:{maxOutputTokens:900,temperature:0.8}})});
-        let data=await r.json();
-        if(!r.ok){ /* pro unavailable -> flash */
-          r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',{method:'POST',
-            headers:{'Content-Type':'application/json','x-goog-api-key':key},
-            body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents,generationConfig:{maxOutputTokens:900,temperature:0.8}})});
-          data=await r.json();
+        let data=null,lastErr=null;
+        for(const model of POWER_CHAINS[power]){
+          for(let attempt=0;attempt<2;attempt++){
+            const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',
+              headers:{'Content-Type':'application/json','x-goog-api-key':key},
+              body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents,generationConfig:{maxOutputTokens:900,temperature:0.8}})});
+            data=await r.json();
+            if(r.ok)break;
+            lastErr=new Error((data.error&&data.error.message)||('HTTP '+r.status));
+            if(attempt===0&&(r.status===503||/high demand|overloaded|temporarily/i.test(lastErr.message))){
+              await new Promise(res=>setTimeout(res,900));continue;}
+            break;
+          }
+          if(data&&data.candidates)break;
         }
-        if(!r.ok) throw new Error((data.error&&data.error.message)||('HTTP '+r.status));
+        if(!data||!data.candidates) throw lastErr||new Error('Gemini unavailable');
         reply=data.candidates[0].content.parts.map(x=>x.text||'').join('').trim();
       }catch(e2){ reply=null; }
     }
@@ -477,14 +509,14 @@ async function ask(q){
 document.getElementById('composer').addEventListener('submit',e=>{
   e.preventDefault();const q=input.value.trim();if(!q&&!pendingImage)return;input.value='';ask(q);
 });
-const CHIPS=["Tell me about Echoes of the Void","Dark mode koro","Animation off koro","Accent pink koro","Reset site","Charcoal portrait-er caption dao"];
+const CHIPS=["Tell me about Echoes of the Void","High power mode","Dark mode koro","Animation off koro","Accent pink koro","Reset site","Charcoal portrait-er caption dao"];
 const chipsEl=document.getElementById('chips');
 CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
   b.onclick=()=>ask(c);chipsEl.appendChild(b);});
 const keyBox=document.getElementById('keyBox'),keyInput=document.getElementById('keyInput'),mode=document.getElementById('mode');
 function refreshMode(){
   const has=!!localStorage.getItem('orbitai_gemini_key');
-  mode.textContent=has?'Full AI · Gemini (own key backup saved)':'Full AI · no key needed';
+  mode.textContent=has?'Full AI · '+power+' power · own key backup saved':'Full AI · '+power+' power · no key needed';
 }
 document.getElementById('keyToggle').onclick=()=>keyBox.classList.toggle('open');
 document.getElementById('keySave').onclick=()=>{
@@ -497,7 +529,7 @@ document.getElementById('keyClear').onclick=()=>{
   addMsg('Backup key removed. Ami private Worker diyei cholbo 🍓','bot');
 };
 refreshMode();
-addMsg("Hello, ami OrbitAi 🍓 Ekhon aro powerful — boro Gemini Pro brain, lomba memory, chhobi bujhi 🖼️, kotha shuni 🎙️ ar boli 🔊. Comics/caption/golpo niye jiggesh koro, ba bolo “dark mode koro” / “reset site” — website-o manage kori!","bot");
+addMsg("Hello, ami OrbitAi 🍓 Power mode choose koro upore: ⚡ High smartest, ◐ Medium balanced, ➤ Low fastest. Chhobi bujhi 🖼️, kotha shuni 🎙️ ar boli 🔊. Bolo “high power mode” ba “dark mode koro” — website-o manage kori!","bot");
 /* ---- Python playground (Pyodide, lazy) ---- */
 let pyodide=null,pyLoading=false;
 document.getElementById('pyRun').onclick=async()=>{
